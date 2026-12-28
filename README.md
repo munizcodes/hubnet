@@ -23,7 +23,7 @@ Sistema web de gestão operacional para um provedor de internet pequeno. Permite
 - [x] Etapa 2: clientes e chamados
 - [x] Etapa 3: agenda e tela do técnico
 - [x] Etapa 4: monitoramento em Python e alertas de queda
-- [ ] Etapa 5: painel e relatório
+- [x] Etapa 5: painel e relatório
 - [ ] Etapa 6: testes finais, dados de exemplo e README com prints e passo a passo para rodar
 
 ## Como rodar com Docker Compose

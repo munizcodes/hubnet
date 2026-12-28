@@ -6,9 +6,9 @@ import { AgendaPage } from './pages/AgendaPage';
 import { ChamadoDetalhePage } from './pages/ChamadoDetalhePage';
 import { ChamadosPage } from './pages/ChamadosPage';
 import { ClientesPage } from './pages/ClientesPage';
-import { HomePage } from './pages/HomePage';
 import { LoginPage } from './pages/LoginPage';
 import { MonitoramentoPage } from './pages/MonitoramentoPage';
+import { PainelPage } from './pages/PainelPage';
 import { TecnicoVisitasPage } from './pages/TecnicoVisitasPage';
 import { UsuariosPage } from './pages/UsuariosPage';
 import type { PerfilUsuario } from './types/auth';
@@ -64,7 +64,7 @@ function RotasApp() {
             <Navigate to="/tecnico/visitas" replace />
           ) : (
             <RotaProtegida perfisPermitidos={['ADMIN', 'ATENDENTE']}>
-              <HomePage />
+              <PainelPage />
             </RotaProtegida>
           )
         }

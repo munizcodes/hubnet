@@ -96,3 +96,18 @@ export interface AlertaQueda {
   resolvidoEm: string | null;
   alertaJaExistia: boolean;
 }
+
+export interface ItemGrafico {
+  label: string;
+  quantidade: number;
+}
+
+export interface PainelResumo {
+  chamadosAbertos: number;
+  chamadosAtrasados: number;
+  chamadosResolvidos: number;
+  tempoMedioSolucaoHoras: number;
+  alertasAtivos: number;
+  chamadosPorSituacao: ItemGrafico[];
+  bairrosComMaisQuedas: ItemGrafico[];
+}
