@@ -2,11 +2,13 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { ThemeProvider } from './contexts/ThemeContext';
+import { AgendaPage } from './pages/AgendaPage';
 import { ChamadoDetalhePage } from './pages/ChamadoDetalhePage';
 import { ChamadosPage } from './pages/ChamadosPage';
 import { ClientesPage } from './pages/ClientesPage';
 import { HomePage } from './pages/HomePage';
 import { LoginPage } from './pages/LoginPage';
+import { TecnicoVisitasPage } from './pages/TecnicoVisitasPage';
 import { UsuariosPage } from './pages/UsuariosPage';
 import type { PerfilUsuario } from './types/auth';
 
@@ -49,15 +51,21 @@ function RotasApp() {
     );
   }
 
+  const rotaInicial = usuario?.perfil === 'TECNICO' ? '/tecnico/visitas' : '/';
+
   return (
     <Routes>
-      <Route path="/login" element={usuario ? <Navigate to="/" replace /> : <LoginPage />} />
+      <Route path="/login" element={usuario ? <Navigate to={rotaInicial} replace /> : <LoginPage />} />
       <Route
         path="/"
         element={
-          <RotaProtegida>
-            <HomePage />
-          </RotaProtegida>
+          usuario?.perfil === 'TECNICO' ? (
+            <Navigate to="/tecnico/visitas" replace />
+          ) : (
+            <RotaProtegida perfisPermitidos={['ADMIN', 'ATENDENTE']}>
+              <HomePage />
+            </RotaProtegida>
+          )
         }
       />
       <Route
@@ -81,6 +89,22 @@ function RotasApp() {
         element={
           <RotaProtegida perfisPermitidos={['ADMIN', 'ATENDENTE']}>
             <ChamadoDetalhePage />
+          </RotaProtegida>
+        }
+      />
+      <Route
+        path="/agenda"
+        element={
+          <RotaProtegida perfisPermitidos={['ADMIN', 'ATENDENTE']}>
+            <AgendaPage />
+          </RotaProtegida>
+        }
+      />
+      <Route
+        path="/tecnico/visitas"
+        element={
+          <RotaProtegida perfisPermitidos={['TECNICO']}>
+            <TecnicoVisitasPage />
           </RotaProtegida>
         }
       />

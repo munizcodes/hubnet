@@ -17,9 +17,11 @@ interface NavItem {
 }
 
 const ITENS_MENU: NavItem[] = [
-  { to: '/', label: 'Início', perfis: ['ADMIN', 'ATENDENTE', 'TECNICO'] },
+  { to: '/', label: 'Painel', perfis: ['ADMIN', 'ATENDENTE'] },
   { to: '/clientes', label: 'Clientes', perfis: ['ADMIN', 'ATENDENTE'] },
   { to: '/chamados', label: 'Chamados', perfis: ['ADMIN', 'ATENDENTE'] },
+  { to: '/agenda', label: 'Agenda', perfis: ['ADMIN', 'ATENDENTE'] },
+  { to: '/tecnico/visitas', label: 'Minhas visitas', perfis: ['TECNICO'] },
   { to: '/usuarios', label: 'Usuários', perfis: ['ADMIN'] },
 ];
 

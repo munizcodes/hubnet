@@ -61,3 +61,24 @@ export interface ChamadoDetalhe {
   historico: HistoricoItem[];
   comentarios: ComentarioItem[];
 }
+
+export type SituacaoVisita = 'AGENDADA' | 'EM_ATENDIMENTO' | 'CONCLUIDA' | 'CANCELADA';
+
+export interface Visita {
+  id: number;
+  chamadoId: number;
+  chamadoTitulo: string;
+  chamadoDescricao: string;
+  bairro: string;
+  clienteNome: string;
+  clienteEndereco: string;
+  clienteTelefone: string;
+  tecnicoId: number;
+  tecnicoNome: string;
+  inicioPrevisto: string;
+  fimPrevisto: string;
+  situacao: SituacaoVisita;
+  iniciadaEm: string | null;
+  concluidaEm: string | null;
+  solucao: string | null;
+}
