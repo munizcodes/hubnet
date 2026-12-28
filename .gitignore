@@ -1,0 +1,31 @@
+# Variáveis de ambiente
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Java / Maven
+backend/target/
+*.jar
+*.war
+*.class
+
+# Node / Front-end
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+
+# Python / Monitoramento
+monitor/__pycache__/
+monitor/.venv/
+monitor/venv/
+monitor/.pytest_cache/
+*.pyc
+
+# Sistemas e editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+*.log
