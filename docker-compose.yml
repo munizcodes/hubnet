@@ -25,6 +25,7 @@ services:
       postgres:
         condition: service_healthy
     environment:
+      TZ: America/Sao_Paulo
       DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-hubnet}
       DB_USERNAME: ${POSTGRES_USER:-hubnet_user}
       DB_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD no arquivo .env}
