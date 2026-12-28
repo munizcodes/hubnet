@@ -8,6 +8,7 @@ import { ChamadosPage } from './pages/ChamadosPage';
 import { ClientesPage } from './pages/ClientesPage';
 import { HomePage } from './pages/HomePage';
 import { LoginPage } from './pages/LoginPage';
+import { MonitoramentoPage } from './pages/MonitoramentoPage';
 import { TecnicoVisitasPage } from './pages/TecnicoVisitasPage';
 import { UsuariosPage } from './pages/UsuariosPage';
 import type { PerfilUsuario } from './types/auth';
@@ -105,6 +106,14 @@ function RotasApp() {
         element={
           <RotaProtegida perfisPermitidos={['TECNICO']}>
             <TecnicoVisitasPage />
+          </RotaProtegida>
+        }
+      />
+      <Route
+        path="/monitoramento"
+        element={
+          <RotaProtegida perfisPermitidos={['ADMIN']}>
+            <MonitoramentoPage />
           </RotaProtegida>
         }
       />

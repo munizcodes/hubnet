@@ -22,6 +22,7 @@ const ITENS_MENU: NavItem[] = [
   { to: '/chamados', label: 'Chamados', perfis: ['ADMIN', 'ATENDENTE'] },
   { to: '/agenda', label: 'Agenda', perfis: ['ADMIN', 'ATENDENTE'] },
   { to: '/tecnico/visitas', label: 'Minhas visitas', perfis: ['TECNICO'] },
+  { to: '/monitoramento', label: 'Monitoramento', perfis: ['ADMIN'] },
   { to: '/usuarios', label: 'Usuários', perfis: ['ADMIN'] },
 ];
 

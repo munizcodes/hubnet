@@ -82,3 +82,17 @@ export interface Visita {
   concluidaEm: string | null;
   solucao: string | null;
 }
+
+export type SituacaoAlerta = 'ATIVO' | 'RESOLVIDO';
+
+export interface AlertaQueda {
+  id: number;
+  bairro: string;
+  clientesAfetados: number;
+  situacao: SituacaoAlerta;
+  chamadoId: number;
+  chamadoTitulo: string;
+  detectadoEm: string;
+  resolvidoEm: string | null;
+  alertaJaExistia: boolean;
+}
