@@ -29,6 +29,42 @@ Sistema web de gestão operacional desenvolvido para um provedor de internet peq
 - Exportação de relatório de chamados em CSV.
 - Tema claro e escuro, layout responsivo e rodapé "Muniz Codes".
 
+## Telas
+
+Os dados das imagens são fictícios.
+
+### Painel
+
+![Painel com indicadores e gráficos](docs/prints/painel.png)
+
+### Chamados
+
+![Lista de chamados com atrasados em destaque](docs/prints/chamados.png)
+
+### Clientes
+
+![Cadastro e lista de clientes](docs/prints/clientes.png)
+
+### Agenda de visitas
+
+![Agenda de visitas dos técnicos](docs/prints/agenda.png)
+
+### Monitoramento
+
+![Alerta de queda geral em um bairro](docs/prints/monitoramento.png)
+
+### Tema escuro
+
+![Painel no tema escuro](docs/prints/painel-escuro.png)
+
+### Login
+
+![Tela de login](docs/prints/login.png)
+
+### Tela do técnico no celular
+
+<img src="docs/prints/tecnico-celular.png" alt="Visitas do técnico no celular" width="300">
+
 ## Etapas do projeto
 
 - [x] Etapa 1: estrutura, Docker Compose, banco e login
@@ -41,9 +77,10 @@ Sistema web de gestão operacional desenvolvido para um provedor de internet peq
 ## Estrutura de pastas
 
 ```text
-fibra-em-dia/
+hubnet/
 ├── docker-compose.yml
 ├── .env.example
+├── docs/          # Prints das telas
 ├── backend/       # API Spring Boot, migrações Flyway e testes JUnit
 ├── frontend/      # Aplicação React + TypeScript + Vite e testes Vitest
 └── monitor/       # Serviço de monitoramento em Python + Flask e testes pytest
