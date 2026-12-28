@@ -1,0 +1,63 @@
+export type SituacaoConexao = 'ATIVA' | 'OFFLINE' | 'SUSPENSA';
+export type TipoChamado = 'INDIVIDUAL' | 'QUEDA_GERAL';
+export type PrioridadeChamado = 'BAIXA' | 'MEDIA' | 'ALTA' | 'CRITICA';
+export type SituacaoChamado = 'ABERTO' | 'EM_ANDAMENTO' | 'RESOLVIDO' | 'CANCELADO';
+
+export interface Plano {
+  id: number;
+  nome: string;
+  velocidadeMbps: number;
+  valorMensal: number;
+}
+
+export interface Cliente {
+  id: number;
+  nome: string;
+  documento: string;
+  telefone: string;
+  endereco: string;
+  bairro: string;
+  planoId: number;
+  planoNome: string;
+  velocidadeMbps: number;
+  valorMensal: number;
+  situacaoConexao: SituacaoConexao;
+  criadoEm: string;
+}
+
+export interface ChamadoResumo {
+  id: number;
+  titulo: string;
+  descricao: string;
+  tipo: TipoChamado;
+  clienteId: number | null;
+  clienteNome: string;
+  bairro: string;
+  prioridade: PrioridadeChamado;
+  situacao: SituacaoChamado;
+  prazoEm: string;
+  atrasado: boolean;
+  criadoPorNome: string;
+  criadoEm: string;
+  resolvidoEm: string | null;
+}
+
+export interface HistoricoItem {
+  id: number;
+  usuarioNome: string;
+  descricao: string;
+  criadoEm: string;
+}
+
+export interface ComentarioItem {
+  id: number;
+  usuarioNome: string;
+  mensagem: string;
+  criadoEm: string;
+}
+
+export interface ChamadoDetalhe {
+  chamado: ChamadoResumo;
+  historico: HistoricoItem[];
+  comentarios: ComentarioItem[];
+}

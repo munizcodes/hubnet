@@ -2,6 +2,9 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { ThemeProvider } from './contexts/ThemeContext';
+import { ChamadoDetalhePage } from './pages/ChamadoDetalhePage';
+import { ChamadosPage } from './pages/ChamadosPage';
+import { ClientesPage } from './pages/ClientesPage';
 import { HomePage } from './pages/HomePage';
 import { LoginPage } from './pages/LoginPage';
 import { UsuariosPage } from './pages/UsuariosPage';
@@ -54,6 +57,30 @@ function RotasApp() {
         element={
           <RotaProtegida>
             <HomePage />
+          </RotaProtegida>
+        }
+      />
+      <Route
+        path="/clientes"
+        element={
+          <RotaProtegida perfisPermitidos={['ADMIN', 'ATENDENTE']}>
+            <ClientesPage />
+          </RotaProtegida>
+        }
+      />
+      <Route
+        path="/chamados"
+        element={
+          <RotaProtegida perfisPermitidos={['ADMIN', 'ATENDENTE']}>
+            <ChamadosPage />
+          </RotaProtegida>
+        }
+      />
+      <Route
+        path="/chamados/:id"
+        element={
+          <RotaProtegida perfisPermitidos={['ADMIN', 'ATENDENTE']}>
+            <ChamadoDetalhePage />
           </RotaProtegida>
         }
       />

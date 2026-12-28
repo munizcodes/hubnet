@@ -20,7 +20,7 @@ Sistema web de gestão operacional para um provedor de internet pequeno. Permite
 ## Etapas do projeto
 
 - [x] Etapa 1: estrutura, Docker Compose, banco e login
-- [ ] Etapa 2: clientes e chamados
+- [x] Etapa 2: clientes e chamados
 - [ ] Etapa 3: agenda e tela do técnico
 - [ ] Etapa 4: monitoramento em Python e alertas de queda
 - [ ] Etapa 5: painel e relatório
