@@ -31,8 +31,26 @@ services:
       JWT_SECRET: ${JWT_SECRET:?Defina JWT_SECRET no arquivo .env}
       JWT_EXPIRATION_MS: ${JWT_EXPIRATION_MS:-28800000}
       CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:5173}
+      MONITOR_API_KEY: ${MONITOR_API_KEY:?Defina MONITOR_API_KEY no arquivo .env}
+      MONITOR_URL: http://monitor:5000
     ports:
       - "${BACKEND_PORT:-8080}:8080"
+
+  monitor:
+    build:
+      context: ./monitor
+      dockerfile: Dockerfile
+    container_name: hubnet-monitor
+    depends_on:
+      - backend
+    environment:
+      BACKEND_URL: http://backend:8080
+      MONITOR_API_KEY: ${MONITOR_API_KEY:?Defina MONITOR_API_KEY no arquivo .env}
+      MONITOR_PORT: 5000
+      MONITOR_LOOP_ATIVO: "true"
+      MONITOR_INTERVALO_SEGUNDOS: 60
+    ports:
+      - "${MONITOR_PORT:-5000}:5000"
 
   frontend:
     build:
