@@ -566,3 +566,48 @@ h2 {
   padding: 0.85rem 1rem;
   font-size: 1rem;
 }
+
+.text-danger {
+  color: var(--danger);
+}
+
+.chart-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.chart-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.chart-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+}
+
+.chart-track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.chart-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.chart-fill-primary {
+  background: var(--primary);
+}
+
+.chart-fill-danger {
+  background: var(--danger);
+}

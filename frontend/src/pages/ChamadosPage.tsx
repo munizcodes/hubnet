@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { apiRequest, ApiError } from '../api/client';
+import { apiRequest, ApiError, baixarArquivoCsv } from '../api/client';
 import type { ChamadoResumo, Cliente, PrioridadeChamado, SituacaoChamado } from '../types/operacao';
 
 const LABEL_SITUACAO: Record<SituacaoChamado, string> = {
@@ -115,6 +115,18 @@ export function ChamadosPage() {
           <h1>Chamados</h1>
           <p className="muted">Acompanhe prazos, prioridades e histórico de atendimento. Chamados atrasados ficam em destaque.</p>
         </div>
+        <button
+          type="button"
+          className="btn btn-secondary btn-sm"
+          onClick={() => {
+            const params = new URLSearchParams();
+            if (filtroSituacao) params.set('situacao', filtroSituacao);
+            const query = params.toString() ? `?${params.toString()}` : '';
+            baixarArquivoCsv(`/relatorios/chamados.csv${query}`, 'relatorio-chamados-hubnet.csv');
+          }}
+        >
+          Exportar CSV
+        </button>
       </div>
 
       {erro && <div className="alert alert-danger" role="alert">{erro}</div>}
