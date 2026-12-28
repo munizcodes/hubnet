@@ -22,3 +22,6 @@ app:
     expiration-ms: ${JWT_EXPIRATION_MS:28800000}
   cors:
     allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  monitor:
+    api-key: ${MONITOR_API_KEY}
+    url: ${MONITOR_URL:http://monitor:5000}
